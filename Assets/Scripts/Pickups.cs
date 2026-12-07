@@ -10,11 +10,26 @@ public class Pickups : MonoBehaviour
     public bool brownMushroom = false;
     public bool blueFlower = false;
     public bool redFlower = false;
+    public bool key = false;
+
+    public GameObject inventoryObject;
+    public AudioSource audioPlayer;
+
+    private void Start()
+    {
+        inventoryObject = GameObject.Find("InventoryCanvas");
+        if (inventoryObject != null)
+        {
+            audioPlayer = inventoryObject.GetComponent<AudioSource>();
+        }
+    }
 
     private void OnTriggerEnter(Collider other)
     {
         if (other.CompareTag("Player"))
         {
+            PlayPickupSound();
+
             if (redMushroom == true)
             {
                 if (InventoryItems.redMushrooms == 0)
@@ -60,10 +75,29 @@ public class Pickups : MonoBehaviour
                 InventoryItems.redFlowers++;
                 Destroy(gameObject);
             }
+            else if (key == true)
+            {
+                DisplayIcons();
+                InventoryItems.key = true;
+                Destroy(gameObject);
+            }
             else
             {
                 DisplayIcons();
                 Destroy(gameObject);
+            }
+        }
+    }
+
+    void PlayPickupSound()
+    {
+        if (audioPlayer != null && inventoryObject != null)
+        {
+            InventoryItems inv = inventoryObject.GetComponent<InventoryItems>();
+            if (inv != null && inv.pickupSound != null)
+            {
+                audioPlayer.clip = inv.pickupSound;
+                audioPlayer.Play();
             }
         }
     }
