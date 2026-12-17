@@ -8,6 +8,8 @@ public class RoofScript : MonoBehaviour
     public GameObject props;
     public GameObject myCamera;
     public bool tavern = true;
+    public bool wizard = false;
+    public bool blacksmith = false;
 
     // Start is called before the first frame update
     void Start()
@@ -22,13 +24,26 @@ public class RoofScript : MonoBehaviour
         {
             roof.SetActive(false);
             props.SetActive(true);
-            if (tavern == true && myCamera != null)
+            if (myCamera != null)
             {
                 AudioManager am = myCamera.GetComponent<AudioManager>();
                 if (am != null)
                 {
-                    am.musicState = 2;
-                    am.canPlay = true;
+                    if (tavern == true)
+                    {
+                        am.musicState = 2;
+                        am.canPlay = true;
+                    }
+                    else if (blacksmith == true)
+                    {
+                        am.musicState = 4;
+                        am.canPlay = true;
+                    }
+                    else if (wizard == true)
+                    {
+                        am.musicState = 5;
+                        am.canPlay = true;
+                    }
                 }
             }
         }
@@ -40,10 +55,10 @@ public class RoofScript : MonoBehaviour
         {
             roof.SetActive(true);
             props.SetActive(false);
-            if (tavern == true && myCamera != null)
+            if (myCamera != null)
             {
                 AudioManager am = myCamera.GetComponent<AudioManager>();
-                if (am != null)
+                if (am != null && (tavern || blacksmith || wizard))
                 {
                     am.musicState = 1;
                     am.canPlay = true;

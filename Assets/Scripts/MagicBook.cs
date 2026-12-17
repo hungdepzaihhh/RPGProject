@@ -34,15 +34,22 @@ public class MagicBook : MonoBehaviour
     {
         if (currentIcon < magicSprites.Length - 1)
         {
+            CreatePotion cp = theCanvas.GetComponent<CreatePotion>();
+            if (cp != null)
+            {
+                cp.ResetRecipeSelection(true);
+            }
             currentIcon++;
             magicIcon.sprite = magicSprites[currentIcon];
             magicName.text = names[currentIcon];
             description.text = descriptions[currentIcon];
             SwitchOff();
             iconSets[currentIcon].SetActive(true);
-            CreatePotion cp = theCanvas.GetComponent<CreatePotion>();
-            cp.itemID = currentIcon;
-            cp.ResetRecipeSelection();
+            if (cp != null)
+            {
+                cp.itemID = currentIcon;
+                cp.expectedValue = cp.values != null && currentIcon < cp.values.Length ? cp.values[currentIcon] : 0;
+            }
         }
     }
 
@@ -50,15 +57,22 @@ public class MagicBook : MonoBehaviour
     {
         if (currentIcon > 0)
         {
+            CreatePotion cp = theCanvas.GetComponent<CreatePotion>();
+            if (cp != null)
+            {
+                cp.ResetRecipeSelection(true);
+            }
             currentIcon--;
             magicIcon.sprite = magicSprites[currentIcon];
             magicName.text = names[currentIcon];
             description.text = descriptions[currentIcon];
             SwitchOff();
             iconSets[currentIcon].SetActive(true);
-            CreatePotion cp = theCanvas.GetComponent<CreatePotion>();
-            cp.itemID = currentIcon;
-            cp.ResetRecipeSelection();
+            if (cp != null)
+            {
+                cp.itemID = currentIcon;
+                cp.expectedValue = cp.values != null && currentIcon < cp.values.Length ? cp.values[currentIcon] : 0;
+            }
         }
     }
 

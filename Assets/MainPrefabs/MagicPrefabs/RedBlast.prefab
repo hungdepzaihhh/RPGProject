@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8342713250848602329}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: RedBlast
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -43,7 +43,7 @@ GameObject:
   - component: {fileID: 1825398220561536752}
   - component: {fileID: 1825398220576692260}
   - component: {fileID: 1825398220575296506}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: particles
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4728,7 +4728,7 @@ GameObject:
   - component: {fileID: 1825398220561532806}
   - component: {fileID: 1825398220576750262}
   - component: {fileID: 1825398220575246624}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: particles
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9414,7 +9414,9 @@ GameObject:
   - component: {fileID: 1986144574548892772}
   - component: {fileID: 1987304333025729956}
   - component: {fileID: 5889465847747794205}
-  m_Layer: 0
+  - component: {fileID: 2055139505090491245}
+  - component: {fileID: 6763451790411673486}
+  m_Layer: 9
   m_Name: pf_vfx-inf_psys_demo_oneshot_ancient
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -14101,9 +14103,44 @@ MonoBehaviour:
   target: {fileID: 0}
   obj: {fileID: 863348208775853600}
   speed: 5
-  lifeTime: 4
+  lifeTime: 2.5
   enemySeeker: 0
   nonMoving: 1
   followPlayer: 0
-  manaCost: 0.05
+  manaCost: 0.14
+  drainOverTime: 0
   invisibility: 0
+  invulnerability: 0
+  healing: 0
+  strength: 0
+  damageAmt: 45
+  lastObj: {fileID: 0}
+--- !u!54 &2055139505090491245
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1825398220561754688}
+  serializedVersion: 2
+  m_Mass: 1
+  m_Drag: 0
+  m_AngularDrag: 0.05
+  m_UseGravity: 0
+  m_IsKinematic: 1
+  m_Interpolate: 0
+  m_Constraints: 0
+  m_CollisionDetection: 0
+--- !u!65 &6763451790411673486
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1825398220561754688}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 1
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Size: {x: 2.4, y: 2.4, z: 2.4}
+  m_Center: {x: 0, y: 0, z: 0}

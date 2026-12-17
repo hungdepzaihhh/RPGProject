@@ -10,7 +10,9 @@ GameObject:
   m_Component:
   - component: {fileID: 680744324493603656}
   - component: {fileID: 2031372659691875149}
-  m_Layer: 0
+  - component: {fileID: 1560402786920188946}
+  - component: {fileID: 6024451707645411499}
+  m_Layer: 9
   m_Name: TargetPoint5
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -47,6 +49,37 @@ MonoBehaviour:
   speed: 5
   rotator: 0
   particleTarget: 1
+  damageAmt: 60
+  lastObj: {fileID: 0}
+--- !u!54 &1560402786920188946
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 163329296348132034}
+  serializedVersion: 2
+  m_Mass: 1
+  m_Drag: 0
+  m_AngularDrag: 0.05
+  m_UseGravity: 0
+  m_IsKinematic: 1
+  m_Interpolate: 0
+  m_Constraints: 0
+  m_CollisionDetection: 0
+--- !u!65 &6024451707645411499
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 163329296348132034}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 1
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Size: {x: 1.6, y: 1.6, z: 1.6}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &4297858219964803692
 GameObject:
   m_ObjectHideFlags: 0
@@ -57,7 +90,9 @@ GameObject:
   m_Component:
   - component: {fileID: 2653494446012180349}
   - component: {fileID: 6866817958031440578}
-  m_Layer: 0
+  - component: {fileID: 1882215068216701601}
+  - component: {fileID: 7873017373253423689}
+  m_Layer: 9
   m_Name: TargetPoint3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -94,6 +129,37 @@ MonoBehaviour:
   speed: 5
   rotator: 0
   particleTarget: 1
+  damageAmt: 60
+  lastObj: {fileID: 0}
+--- !u!54 &1882215068216701601
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4297858219964803692}
+  serializedVersion: 2
+  m_Mass: 1
+  m_Drag: 0
+  m_AngularDrag: 0.05
+  m_UseGravity: 0
+  m_IsKinematic: 1
+  m_Interpolate: 0
+  m_Constraints: 0
+  m_CollisionDetection: 0
+--- !u!65 &7873017373253423689
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4297858219964803692}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 1
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Size: {x: 1.6, y: 1.6, z: 1.6}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &4469045540443683373
 GameObject:
   m_ObjectHideFlags: 0
@@ -104,7 +170,9 @@ GameObject:
   m_Component:
   - component: {fileID: 5420842737007387446}
   - component: {fileID: 1004242846087002894}
-  m_Layer: 0
+  - component: {fileID: 4380428867039620206}
+  - component: {fileID: 7873989551160593090}
+  m_Layer: 9
   m_Name: TargetPoint1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -141,6 +209,37 @@ MonoBehaviour:
   speed: 5
   rotator: 0
   particleTarget: 1
+  damageAmt: 60
+  lastObj: {fileID: 0}
+--- !u!54 &4380428867039620206
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4469045540443683373}
+  serializedVersion: 2
+  m_Mass: 1
+  m_Drag: 0
+  m_AngularDrag: 0.05
+  m_UseGravity: 0
+  m_IsKinematic: 1
+  m_Interpolate: 0
+  m_Constraints: 0
+  m_CollisionDetection: 0
+--- !u!65 &7873989551160593090
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4469045540443683373}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 1
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Size: {x: 1.6, y: 1.6, z: 1.6}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &4786412284001757368
 GameObject:
   m_ObjectHideFlags: 0
@@ -150,7 +249,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2295962632811275976}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: FireStar
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -192,7 +291,9 @@ GameObject:
   m_Component:
   - component: {fileID: 4740962584522414786}
   - component: {fileID: 3640009267384302352}
-  m_Layer: 0
+  - component: {fileID: 7929125351441250981}
+  - component: {fileID: 5266046167569199079}
+  m_Layer: 9
   m_Name: TargetPoint4
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -229,6 +330,37 @@ MonoBehaviour:
   speed: 5
   rotator: 0
   particleTarget: 1
+  damageAmt: 60
+  lastObj: {fileID: 0}
+--- !u!54 &7929125351441250981
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5565639270426203810}
+  serializedVersion: 2
+  m_Mass: 1
+  m_Drag: 0
+  m_AngularDrag: 0.05
+  m_UseGravity: 0
+  m_IsKinematic: 1
+  m_Interpolate: 0
+  m_Constraints: 0
+  m_CollisionDetection: 0
+--- !u!65 &5266046167569199079
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5565639270426203810}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 1
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Size: {x: 1.6, y: 1.6, z: 1.6}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &7883273706268373826
 GameObject:
   m_ObjectHideFlags: 0
@@ -239,7 +371,9 @@ GameObject:
   m_Component:
   - component: {fileID: 4347392073127076358}
   - component: {fileID: 5744781902508912034}
-  m_Layer: 0
+  - component: {fileID: 4428064210162749228}
+  - component: {fileID: 7852675758377570104}
+  m_Layer: 9
   m_Name: TargetPoint2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -276,6 +410,37 @@ MonoBehaviour:
   speed: 5
   rotator: 0
   particleTarget: 1
+  damageAmt: 60
+  lastObj: {fileID: 0}
+--- !u!54 &4428064210162749228
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7883273706268373826}
+  serializedVersion: 2
+  m_Mass: 1
+  m_Drag: 0
+  m_AngularDrag: 0.05
+  m_UseGravity: 0
+  m_IsKinematic: 1
+  m_Interpolate: 0
+  m_Constraints: 0
+  m_CollisionDetection: 0
+--- !u!65 &7852675758377570104
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7883273706268373826}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 1
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Size: {x: 1.6, y: 1.6, z: 1.6}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1001 &408656733399338126
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -283,9 +448,25 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 2295962632811275976}
     m_Modifications:
+    - target: {fileID: 1117001781089768, guid: 8b47f39d91e61384889cff33839361dc, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 1156825987405118, guid: 8b47f39d91e61384889cff33839361dc, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
     - target: {fileID: 1271764609937064, guid: 8b47f39d91e61384889cff33839361dc, type: 3}
       propertyPath: m_Name
       value: Fire_A (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 1271764609937064, guid: 8b47f39d91e61384889cff33839361dc, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 1296216733508822, guid: 8b47f39d91e61384889cff33839361dc, type: 3}
+      propertyPath: m_Layer
+      value: 9
       objectReference: {fileID: 0}
     - target: {fileID: 4717135665064498, guid: 8b47f39d91e61384889cff33839361dc, type: 3}
       propertyPath: m_RootOrder
@@ -381,12 +562,18 @@ MonoBehaviour:
   target: {fileID: 7883273706268373826}
   obj: {fileID: 4786412284001757368}
   speed: 9
-  lifeTime: 4
+  lifeTime: 2.5
   enemySeeker: 0
   nonMoving: 0
   followPlayer: 0
-  manaCost: 0.04
+  manaCost: 0
+  drainOverTime: 0
   invisibility: 0
+  invulnerability: 0
+  healing: 0
+  strength: 0
+  damageAmt: 30
+  lastObj: {fileID: 0}
 --- !u!4 &412946983640803004 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4717135665064498, guid: 8b47f39d91e61384889cff33839361dc, type: 3}
@@ -399,9 +586,25 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 2295962632811275976}
     m_Modifications:
+    - target: {fileID: 1117001781089768, guid: 8b47f39d91e61384889cff33839361dc, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 1156825987405118, guid: 8b47f39d91e61384889cff33839361dc, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
     - target: {fileID: 1271764609937064, guid: 8b47f39d91e61384889cff33839361dc, type: 3}
       propertyPath: m_Name
       value: Fire_A (3)
+      objectReference: {fileID: 0}
+    - target: {fileID: 1271764609937064, guid: 8b47f39d91e61384889cff33839361dc, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 1296216733508822, guid: 8b47f39d91e61384889cff33839361dc, type: 3}
+      propertyPath: m_Layer
+      value: 9
       objectReference: {fileID: 0}
     - target: {fileID: 4717135665064498, guid: 8b47f39d91e61384889cff33839361dc, type: 3}
       propertyPath: m_RootOrder
@@ -497,12 +700,18 @@ MonoBehaviour:
   target: {fileID: 5565639270426203810}
   obj: {fileID: 4786412284001757368}
   speed: 9
-  lifeTime: 4
+  lifeTime: 2.5
   enemySeeker: 0
   nonMoving: 0
   followPlayer: 0
-  manaCost: 0.04
+  manaCost: 0
+  drainOverTime: 0
   invisibility: 0
+  invulnerability: 0
+  healing: 0
+  strength: 0
+  damageAmt: 30
+  lastObj: {fileID: 0}
 --- !u!4 &2413731008903014792 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4717135665064498, guid: 8b47f39d91e61384889cff33839361dc, type: 3}
@@ -515,9 +724,25 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 2295962632811275976}
     m_Modifications:
+    - target: {fileID: 1117001781089768, guid: 8b47f39d91e61384889cff33839361dc, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 1156825987405118, guid: 8b47f39d91e61384889cff33839361dc, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
     - target: {fileID: 1271764609937064, guid: 8b47f39d91e61384889cff33839361dc, type: 3}
       propertyPath: m_Name
       value: Fire_A
+      objectReference: {fileID: 0}
+    - target: {fileID: 1271764609937064, guid: 8b47f39d91e61384889cff33839361dc, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 1296216733508822, guid: 8b47f39d91e61384889cff33839361dc, type: 3}
+      propertyPath: m_Layer
+      value: 9
       objectReference: {fileID: 0}
     - target: {fileID: 4717135665064498, guid: 8b47f39d91e61384889cff33839361dc, type: 3}
       propertyPath: m_RootOrder
@@ -613,12 +838,18 @@ MonoBehaviour:
   target: {fileID: 4469045540443683373}
   obj: {fileID: 4786412284001757368}
   speed: 9
-  lifeTime: 4
+  lifeTime: 2.5
   enemySeeker: 0
   nonMoving: 0
   followPlayer: 0
-  manaCost: 0.04
+  manaCost: 0
+  drainOverTime: 0
   invisibility: 0
+  invulnerability: 0
+  healing: 0
+  strength: 0
+  damageAmt: 30
+  lastObj: {fileID: 0}
 --- !u!4 &3608145333202366842 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4717135665064498, guid: 8b47f39d91e61384889cff33839361dc, type: 3}
@@ -631,9 +862,25 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 2295962632811275976}
     m_Modifications:
+    - target: {fileID: 1117001781089768, guid: 8b47f39d91e61384889cff33839361dc, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 1156825987405118, guid: 8b47f39d91e61384889cff33839361dc, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
     - target: {fileID: 1271764609937064, guid: 8b47f39d91e61384889cff33839361dc, type: 3}
       propertyPath: m_Name
       value: Fire_A (4)
+      objectReference: {fileID: 0}
+    - target: {fileID: 1271764609937064, guid: 8b47f39d91e61384889cff33839361dc, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 1296216733508822, guid: 8b47f39d91e61384889cff33839361dc, type: 3}
+      propertyPath: m_Layer
+      value: 9
       objectReference: {fileID: 0}
     - target: {fileID: 4717135665064498, guid: 8b47f39d91e61384889cff33839361dc, type: 3}
       propertyPath: m_RootOrder
@@ -729,12 +976,18 @@ MonoBehaviour:
   target: {fileID: 163329296348132034}
   obj: {fileID: 4786412284001757368}
   speed: 9
-  lifeTime: 4
+  lifeTime: 2.5
   enemySeeker: 0
   nonMoving: 0
   followPlayer: 0
-  manaCost: 0.04
+  manaCost: 0
+  drainOverTime: 0
   invisibility: 0
+  invulnerability: 0
+  healing: 0
+  strength: 0
+  damageAmt: 30
+  lastObj: {fileID: 0}
 --- !u!4 &6302160220906793544 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4717135665064498, guid: 8b47f39d91e61384889cff33839361dc, type: 3}
@@ -747,9 +1000,25 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 2295962632811275976}
     m_Modifications:
+    - target: {fileID: 1117001781089768, guid: 8b47f39d91e61384889cff33839361dc, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 1156825987405118, guid: 8b47f39d91e61384889cff33839361dc, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
     - target: {fileID: 1271764609937064, guid: 8b47f39d91e61384889cff33839361dc, type: 3}
       propertyPath: m_Name
       value: Fire_A (2)
+      objectReference: {fileID: 0}
+    - target: {fileID: 1271764609937064, guid: 8b47f39d91e61384889cff33839361dc, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 1296216733508822, guid: 8b47f39d91e61384889cff33839361dc, type: 3}
+      propertyPath: m_Layer
+      value: 9
       objectReference: {fileID: 0}
     - target: {fileID: 4717135665064498, guid: 8b47f39d91e61384889cff33839361dc, type: 3}
       propertyPath: m_RootOrder
@@ -845,12 +1114,18 @@ MonoBehaviour:
   target: {fileID: 4297858219964803692}
   obj: {fileID: 4786412284001757368}
   speed: 9
-  lifeTime: 4
+  lifeTime: 2.5
   enemySeeker: 0
   nonMoving: 0
   followPlayer: 0
-  manaCost: 0.04
+  manaCost: 0
+  drainOverTime: 0
   invisibility: 0
+  invulnerability: 0
+  healing: 0
+  strength: 0
+  damageAmt: 30
+  lastObj: {fileID: 0}
 --- !u!4 &7267932848949700902 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4717135665064498, guid: 8b47f39d91e61384889cff33839361dc, type: 3}

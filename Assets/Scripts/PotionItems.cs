@@ -65,21 +65,4 @@ public class PotionItems : MonoBehaviour
             thisImage.color = startColor;
         }
     }
-
-    // Update is called once per frame
-    void Update()
-    {
-        if (theCanvas == null) return;
-        CreatePotion cp = theCanvas.GetComponent<CreatePotion>();
-        if (cp == null) return;
-
-        if (cp.thisValue == objID && check == true)
-        {
-            SelectIngredient();
-        }
-        if (cp.thisValue == 0 && check == false)
-        {
-            ResetIngredient();
-        }
-    }
 }

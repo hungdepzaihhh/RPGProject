@@ -26,6 +26,7 @@ public class CreatePotion : MonoBehaviour
 
     public GameObject inventoryObject;
     public AudioSource audioPlayer;
+    private List<int> pendingIngredients = new List<int>();
 
     void Awake()
     {
@@ -63,6 +64,12 @@ public class CreatePotion : MonoBehaviour
             return false;
         }
 
+        InventoryItems inv = inventoryObject != null ? inventoryObject.GetComponent<InventoryItems>() : null;
+        if (inv != null && !inv.HasItem(objID))
+        {
+            return false;
+        }
+
         MagicBook mb = GetComponent<MagicBook>();
         if (mb != null && mb.iconSets != null && itemID < mb.iconSets.Length && mb.iconSets[itemID] != null)
         {
@@ -85,6 +92,7 @@ public class CreatePotion : MonoBehaviour
 
             thisValue = objID;
             UpdateValues();
+            pendingIngredients.Add(objID);
             match.SelectIngredient();
             return true;
         }
@@ -92,11 +100,25 @@ public class CreatePotion : MonoBehaviour
         // Fallback if MagicBook is not present
         thisValue = objID;
         UpdateValues();
+        pendingIngredients.Add(objID);
         return true;
     }
 
-    public void ResetRecipeSelection()
+    public void ResetRecipeSelection(bool refundIngredients = true)
     {
+        if (refundIngredients && pendingIngredients.Count > 0 && inventoryObject != null)
+        {
+            InventoryItems inv = inventoryObject.GetComponent<InventoryItems>();
+            if (inv != null)
+            {
+                for (int i = 0; i < pendingIngredients.Count; i++)
+                {
+                    inv.RefundItem(pendingIngredients[i]);
+                }
+            }
+        }
+        pendingIngredients.Clear();
+
         value = 0;
         thisValue = 0;
         if (values != null && itemID >= 0 && itemID < values.Length)
@@ -117,7 +139,30 @@ public class CreatePotion : MonoBehaviour
             expectedValue = values[itemID];
         }
 
-        if (expectedValue == value && value > 0)
+        bool recipeComplete = false;
+        MagicBook mb = GetComponent<MagicBook>();
+        if (mb != null && mb.iconSets != null && itemID >= 0 && itemID < mb.iconSets.Length && mb.iconSets[itemID] != null)
+        {
+            PotionItems[] reqs = mb.iconSets[itemID].GetComponentsInChildren<PotionItems>(true);
+            if (reqs.Length > 0)
+            {
+                recipeComplete = true;
+                for (int i = 0; i < reqs.Length; i++)
+                {
+                    if (!reqs[i].IsSelected)
+                    {
+                        recipeComplete = false;
+                        break;
+                    }
+                }
+            }
+        }
+        else
+        {
+            recipeComplete = (expectedValue == value && value > 0);
+        }
+
+        if (recipeComplete)
         {
             bool crafted = false;
             max = emptySlots.Length;
@@ -127,7 +172,13 @@ public class CreatePotion : MonoBehaviour
                 {
                     max = i;
                     emptySlots[i].sprite = icons[itemID];
-                    emptySlots[i].transform.gameObject.GetComponent<HintMessage>().objectType = itemID + 20;
+                    emptySlots[i].color = Color.white;
+                    HintMessage hm = emptySlots[i].transform.gameObject.GetComponent<HintMessage>();
+                    if (hm != null)
+                    {
+                        hm.objectType = itemID + 20;
+                        hm.RefreshSkillLabel(true);
+                    }
                     crafted = true;
                     if (audioPlayer != null && inventoryObject != null)
                     {
@@ -144,7 +195,8 @@ public class CreatePotion : MonoBehaviour
 
             if (crafted)
             {
-                ResetRecipeSelection();
+                // Ingredients were successfully consumed to craft the potion -> do NOT refund
+                ResetRecipeSelection(false);
             }
         }
     }
@@ -158,14 +210,50 @@ public class CreatePotion : MonoBehaviour
         maxTwo = emptySlots.Length;
         for (int i = 0; i < maxTwo; i++)
         {
-            if (emptySlots[i].sprite == icons[index])
+            if (emptySlots[i] == null) continue;
+            HintMessage hm = emptySlots[i].GetComponent<HintMessage>();
+            if (emptySlots[i].sprite == icons[index] || (hm != null && hm.objectType == index + 20))
             {
                 maxTwo = i;
                 emptySlots[i].sprite = emptyIcon;
-                emptySlots[i].transform.gameObject.GetComponent<HintMessage>().objectType = 0;
+                if (hm != null)
+                {
+                    hm.objectType = 0;
+                    hm.RefreshSkillLabel(true);
+                }
             }
         }
         maxTwo = emptySlots.Length;
+    }
+
+    /// <summary>
+    /// Returns a crafted potion (potionIndex 0..5) back to the first available Magic slot.
+    /// Prevents losing potions when overwriting an occupied Hotbar slot (1-8)!
+    /// </summary>
+    public bool TryReturnPotion(int potionIndex)
+    {
+        if (emptySlots == null || icons == null || potionIndex < 0 || potionIndex >= icons.Length)
+        {
+            return false;
+        }
+        for (int i = 0; i < emptySlots.Length; i++)
+        {
+            if (emptySlots[i] == null) continue;
+            HintMessage hm = emptySlots[i].GetComponent<HintMessage>();
+            bool isEmpty = (emptySlots[i].sprite == emptyIcon) || (hm != null && hm.objectType == 0);
+            if (isEmpty)
+            {
+                emptySlots[i].sprite = icons[potionIndex];
+                emptySlots[i].color = Color.white;
+                if (hm != null)
+                {
+                    hm.objectType = potionIndex + 20;
+                    hm.RefreshSkillLabel(true);
+                }
+                return true;
+            }
+        }
+        return false;
     }
 
     public void UpdateValues()

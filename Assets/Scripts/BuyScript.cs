@@ -78,20 +78,12 @@ public class BuyScript : MonoBehaviour
 
                         if (InventoryItems.gold >= cost[i])
                         {
-                            if (inventoryItems[i] == 0)
-                            {
-                                InventoryItems.newIcon = iconNum[i];
-                                InventoryItems.iconUpdate = true;
-                            }
                             InventoryItems.gold -= cost[i];
-                            if (audioPlayer != null && inventoryObject != null)
+                            InventoryItems inv = inventoryObject != null ? inventoryObject.GetComponent<InventoryItems>() : null;
+                            if (audioPlayer != null && inv != null && inv.buySound != null)
                             {
-                                InventoryItems inv = inventoryObject.GetComponent<InventoryItems>();
-                                if (inv != null && inv.buySound != null)
-                                {
-                                    audioPlayer.clip = inv.buySound;
-                                    audioPlayer.Play();
-                                }
+                                audioPlayer.clip = inv.buySound;
+                                audioPlayer.Play();
                             }
                             if (tavern == true)
                             {
@@ -100,6 +92,17 @@ public class BuyScript : MonoBehaviour
                             else
                             {
                                 SetWizardAmt(i);
+                            }
+
+                            // Immediately add icon into inventory (zero delay, no dropped icons on fast clicks)
+                            if (inv != null)
+                            {
+                                inv.AddItemIcon(iconNum[i]);
+                            }
+                            else if (inventoryItems[i] == 0)
+                            {
+                                InventoryItems.newIcon = iconNum[i];
+                                InventoryItems.iconUpdate = true;
                             }
                         }
                     }
