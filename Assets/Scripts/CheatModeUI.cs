@@ -152,7 +152,7 @@ public class CheatModeUI : MonoBehaviour
         scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.MatchWidthOrHeight;
         scaler.matchWidthOrHeight = 0.5f;
 
-        // 1. Sleek Top-Left Toggle Button ("CHEAT (F9)") — completely clear of MiniMap, Boss Bar, Book, Hotbar & Settings!
+        // 1. Sleek Top-Left Toggle Button ("CHEAT (F9)") — hidden by default; use F9 hotkey to toggle panel.
         toggleButtonObj = CreateStyledButton(
             canvasGo.transform,
             "CheatToggleButton",
@@ -166,8 +166,9 @@ public class CheatModeUI : MonoBehaviour
             new Color32(255, 224, 132, 255),
             19,
             TogglePanel);
+        toggleButtonObj.SetActive(false);
 
-        // 2. Floating Cheat Panel (Top-Left below toggle button)
+        // 2. Floating Cheat Panel (Top-Left, toggled via F9)
         panelObj = new GameObject("CheatPanel", typeof(RectTransform), typeof(Image));
         panelObj.transform.SetParent(canvasGo.transform, false);
 
@@ -175,7 +176,7 @@ public class CheatModeUI : MonoBehaviour
         panelRt.anchorMin = new Vector2(0f, 1f);
         panelRt.anchorMax = new Vector2(0f, 1f);
         panelRt.pivot = new Vector2(0f, 1f);
-        panelRt.anchoredPosition = new Vector2(15f, -58f);
+        panelRt.anchoredPosition = new Vector2(15f, -15f);
         panelRt.sizeDelta = new Vector2(410f, 595f);
 
         Image panelBg = panelObj.GetComponent<Image>();
