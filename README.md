@@ -27,11 +27,3 @@
 
 ---
 
-├── Packages/             # Cấu hình gói Unity (Cinemachine, ProBuilder, Input, TextMeshPro...)
-└── ProjectSettings/      # Thiết lập dự án, Build Settings, GraphicsSettings và QualitySettings
-```
-
-### Mở dự án trong Unity Editor (dành cho kiểm tra mã nguồn)
-1. Cài đặt **Unity `2021.2.7f1`** thông qua Unity Hub.
-2. Clone kho mã nguồn này và chọn **Open Project** trỏ vào thư mục `RPGProject`.
-3. Mở Scene khởi chạy tại `Assets/Scenes/MainMenu.unity` và nhấn **Play**.
